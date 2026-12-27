@@ -1,0 +1,8 @@
+/hint
+*.o
+*.a
+*.so
+*.exe
+*.test
+*.out
+.DS_Store

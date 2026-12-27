@@ -1,0 +1,26 @@
+{
+  "name": "grep",
+  "description": "Search for patterns in text",
+  "options": [
+    {"short":"-i","long":"--ignore-case","description":"Ignore case distinctions"},
+    {"short":"-r","long":"--recursive","description":"Read all files under each directory recursively"},
+    {"short":"-n","long":"--line-number","description":"Prefix each line with line number"},
+    {"short":"-v","long":"--invert-match","description":"Select non-matching lines"},
+    {"short":"-w","long":"--word-regexp","description":"Match whole words only"},
+    {"short":"-l","long":"--files-with-matches","description":"Print only names of matching files"},
+    {"short":"-L","long":"--files-without-match","description":"Print only names of files with no matches"},
+    {"short":"-E","long":"--extended-regexp","description":"Use extended regular expressions"},
+    {"short":"-F","long":"--fixed-strings","description":"Interpret patterns as fixed strings"},
+    {"short":"-C","long":"--context","description":"Print NUM lines of output context","argument":"NUM","examples":["2","5","10"]},
+    {"short":"-A","long":"--after-context","description":"Print NUM lines after match","argument":"NUM"},
+    {"short":"-B","long":"--before-context","description":"Print NUM lines before match","argument":"NUM"},
+    {"short":"-o","long":"--only-matching","description":"Show only the matching part of lines"},
+    {"short":"-H","long":"--with-filename","description":"Print file name with output lines"},
+    {"short":"--color","description":"Use markers to highlight matches","argument":"WHEN","examples":["auto","always","never"]},
+    {"short":"-e","long":"--regexp","description":"Use PATTERN as the pattern","argument":"PATTERN"}
+  ],
+  "examples": [
+    {"command":"grep -rn \"TODO\" src/","description":"Recursively find TODOs with line numbers"},
+    {"command":"grep -i -C 2 error app.log","description":"Case-insensitive search with context"}
+  ]
+}

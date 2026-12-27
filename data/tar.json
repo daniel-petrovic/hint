@@ -1,0 +1,23 @@
+{
+  "name": "tar",
+  "description": "Archive and extract files",
+  "options": [
+    {"short":"-c","long":"--create","description":"Create a new archive"},
+    {"short":"-x","long":"--extract","description":"Extract files from an archive"},
+    {"short":"-t","long":"--list","description":"List archive contents"},
+    {"short":"-f","long":"--file","description":"Use archive file or device","argument":"ARCHIVE","examples":["archive.tar","archive.tar.gz"]},
+    {"short":"-z","long":"--gzip","description":"Filter archive through gzip"},
+    {"short":"-v","long":"--verbose","description":"Verbosely list files processed"},
+    {"short":"-C","long":"--directory","description":"Change to directory before operation","argument":"DIR"},
+    {"short":"-J","long":"--xz","description":"Filter archive through xz"},
+    {"short":"-j","long":"--bzip2","description":"Filter archive through bzip2"},
+    {"short":"-r","long":"--append","description":"Append files to the end of an archive"},
+    {"short":"-u","long":"--update","description":"Only append files newer than copy in archive"},
+    {"short":"-p","long":"--preserve-permissions","description":"Preserve file permissions"},
+    {"short":"--exclude","description":"Exclude files matching pattern","argument":"PATTERN","examples":["*.log","node_modules/*"]}
+  ],
+  "examples": [
+    {"command":"tar -xzf archive.tar.gz","description":"Extract a gzipped archive"},
+    {"command":"tar -czf backup.tar.gz /path/to/dir","description":"Create a gzipped archive"}
+  ]
+}

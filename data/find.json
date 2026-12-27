@@ -1,0 +1,26 @@
+{
+  "name": "find",
+  "description": "Search for files in a directory hierarchy",
+  "options": [
+    {"short":"-name","long":null,"description":"Match file base name (shell pattern)","argument":"PATTERN","examples":["*.go","README.md"]},
+    {"short":"-iname","long":null,"description":"Like -name, case-insensitive","argument":"PATTERN"},
+    {"short":"-type","long":null,"description":"File type","argument":"TYPE","examples":["f","d","l"]},
+    {"short":"-path","long":null,"description":"Match full path (shell pattern)","argument":"PATTERN"},
+    {"short":"-size","long":null,"description":"Match file size","argument":"N[ckMG]","examples":["+10M","-100k"]},
+    {"short":"-mtime","long":null,"description":"Modified N*24 hours ago","argument":"N","examples":["-1","+7"]},
+    {"short":"-mmin","long":null,"description":"Modified N minutes ago","argument":"N"},
+    {"short":"-maxdepth","long":null,"description":"Descend at most levels below start points","argument":"LEVELS","examples":["1","2","3"]},
+    {"short":"-mindepth","long":null,"description":"Do not apply tests at levels less than levels","argument":"LEVELS"},
+    {"short":"-exec","long":null,"description":"Execute command on matches","argument":"COMMAND ;"},
+    {"short":"-print","long":null,"description":"Print matching paths (default action)"},
+    {"short":"-delete","long":null,"description":"Delete matching files","warning":"Deletes matches immediately; test with -print first."},
+    {"short":"-not","long":null,"description":"Negate next expression"},
+    {"short":"-or","long":null,"description":"Logical OR between expressions"},
+    {"short":"-and","long":null,"description":"Logical AND between expressions"},
+    {"short":"-empty","long":null,"description":"Match empty files or directories"}
+  ],
+  "examples": [
+    {"command":"find . -name '*.log' -type f","description":"Find log files"},
+    {"command":"find /tmp -type f -mtime +7 -delete","description":"Delete files older than 7 days (dangerous)"}
+  ]
+}

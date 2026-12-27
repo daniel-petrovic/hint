@@ -1,0 +1,24 @@
+{
+  "name": "ssh",
+  "description": "OpenSSH remote login client",
+  "options": [
+    {"short":"-p","long":null,"description":"Port to connect to on the remote host","argument":"PORT","examples":["22","2222"]},
+    {"short":"-i","long":null,"description":"Select identity (private key) file","argument":"IDENTITY_FILE","examples":["~/.ssh/id_ed25519","~/.ssh/id_rsa"]},
+    {"short":"-l","long":null,"description":"Login name on remote machine","argument":"USER"},
+    {"short":"-L","long":null,"description":"Local port forwarding","argument":"[bind_address:]port:host:hostport"},
+    {"short":"-R","long":null,"description":"Remote port forwarding","argument":"[bind_address:]port:host:hostport"},
+    {"short":"-N","long":null,"description":"Do not execute a remote command"},
+    {"short":"-T","long":null,"description":"Disable pseudo-terminal allocation"},
+    {"short":"-v","long":null,"description":"Verbose mode (repeat for more)"},
+    {"short":"-o","long":null,"description":"Set an ssh_config option","argument":"OPTION","examples":["StrictHostKeyChecking=no","UserKnownHostsFile=/dev/null"]},
+    {"short":"-J","long":null,"description":"Connect via jump host(s)","argument":"DESTINATION"},
+    {"short":"-A","long":null,"description":"Enable agent forwarding"},
+    {"short":"-C","long":null,"description":"Enable compression"},
+    {"short":"-X","long":null,"description":"Enable X11 forwarding"},
+    {"short":"-Y","long":null,"description":"Enable trusted X11 forwarding"}
+  ],
+  "examples": [
+    {"command":"ssh -i ~/.ssh/id_ed25519 user@host","description":"Connect with a specific key"},
+    {"command":"ssh -L 8080:localhost:80 user@host","description":"Forward local port to remote service"}
+  ]
+}

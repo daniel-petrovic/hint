@@ -1,0 +1,26 @@
+{
+  "name": "curl",
+  "description": "Transfer data from or to a server",
+  "options": [
+    {"short":"-X","long":"--request","description":"Specify HTTP request method","argument":"METHOD","examples":["GET","POST","PUT","DELETE","PATCH"]},
+    {"short":"-H","long":"--header","description":"Pass a custom HTTP header","argument":"HEADER","examples":["Content-Type: application/json","Authorization: Bearer TOKEN"]},
+    {"short":"-d","long":"--data","description":"Send data in an HTTP request body","argument":"DATA","examples":["name=value","@file.json"]},
+    {"short":"-I","long":"--head","description":"Fetch response headers only"},
+    {"short":"-v","long":"--verbose","description":"Enable verbose output"},
+    {"short":"-s","long":"--silent","description":"Silent mode (no progress meter)"},
+    {"short":"-o","long":"--output","description":"Write output to a file","argument":"FILE"},
+    {"short":"-O","long":"--remote-name","description":"Write output to a local file named like remote"},
+    {"short":"-L","long":"--location","description":"Follow redirects"},
+    {"short":"-u","long":"--user","description":"Server user and password","argument":"USER:PASSWORD"},
+    {"short":"-k","long":"--insecure","description":"Allow insecure server connections","warning":"Skips TLS certificate verification; use only when you trust the endpoint."},
+    {"short":"-F","long":"--form","description":"Specify multipart form data","argument":"NAME=CONTENT"},
+    {"short":"-A","long":"--user-agent","description":"Send User-Agent header","argument":"STRING"},
+    {"short":"-b","long":"--cookie","description":"Send cookies from string/file","argument":"DATA|FILE"},
+    {"short":"-c","long":"--cookie-jar","description":"Write cookies to file after operation","argument":"FILE"},
+    {"short":"-e","long":"--referer","description":"Set Referer header","argument":"URL"}
+  ],
+  "examples": [
+    {"command":"curl -X POST -H 'Content-Type: application/json' -d '{\"a\":1}' https://api.example.com","description":"POST JSON data"},
+    {"command":"curl -I https://example.com","description":"Fetch only response headers"}
+  ]
+}
