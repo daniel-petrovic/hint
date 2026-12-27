@@ -99,3 +99,12 @@ func termWidth(fd int) int {
 	}
 	return int(w.Col)
 }
+
+func termHeight(fd int) int {
+	w := &winsize{}
+	_, _, errno := syscall.Syscall(syscall.SYS_IOCTL, uintptr(fd), uintptr(0x5413), uintptr(unsafe.Pointer(w)))
+	if errno != 0 || w.Row == 0 {
+		return 24
+	}
+	return int(w.Row)
+}

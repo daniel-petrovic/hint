@@ -33,10 +33,10 @@ func (o Option) Label() string {
 }
 
 func (o Option) Primary() string {
-	if o.Long != "" {
-		return o.Long
+	if o.Short != "" {
+		return o.Short
 	}
-	return o.Short
+	return o.Long
 }
 
 func (o Option) MatchesName(name string) bool {

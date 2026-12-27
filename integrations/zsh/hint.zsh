@@ -5,10 +5,9 @@
 HINT_BIN="${HINT_BIN:-hint}"
 
 __hint_trigger() {
-  local line cursor sel curtok prefix
+  local line sel curtok prefix
   line="$BUFFER"
-  cursor="$CURSOR"
-  sel="$("$HINT_BIN" suggest --line "$line" --cursor "$cursor" 2>/dev/null)"
+  sel="$("$HINT_BIN" suggest --line "$line" --cursor "$CURSOR" 2>/dev/null)"
   if [[ $? -ne 0 || -z "$sel" ]]; then
     zle reset-prompt
     return 0

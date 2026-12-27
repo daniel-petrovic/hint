@@ -115,11 +115,11 @@ func optionSuggestions(cmd *metadata.Command, prefix string, used map[string]boo
 	for _, o := range cmd.Options {
 		already := (o.Short != "" && used[o.Short]) || (o.Long != "" && used[o.Long])
 		candidates := []string{}
-		if o.Long != "" {
-			candidates = append(candidates, o.Long)
-		}
 		if o.Short != "" {
 			candidates = append(candidates, o.Short)
+		}
+		if o.Long != "" {
+			candidates = append(candidates, o.Long)
 		}
 		matched := prefix == "" || prefix == "-"
 		val := o.Primary()

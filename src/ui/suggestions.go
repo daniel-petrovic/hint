@@ -69,11 +69,17 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 	filter := ""
 	selected := 0
 	offset := 0
-	maxRows := 10
 	prevLines := 0
 	width := termWidth(fd)
 	if width < 40 {
 		width = 40
+	}
+	maxRows := termHeight(fd) - 6
+	if maxRows < 8 {
+		maxRows = 8
+	}
+	if maxRows > 30 {
+		maxRows = 30
 	}
 	mode := "normal"   // normal|filter
 	valueMode := false // free-form option value entry
@@ -129,22 +135,20 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 		if s.Kind == "option" && (s.Short != "" || s.Long != "") {
 			switch stage {
 			case 1:
-				if s.Short != "" {
-					return s.Short, true
-				}
-				return s.Long, true
-			case 2:
 				if s.Long != "" {
 					return s.Long, true
 				}
 				return s.Short, true
-			case 3:
+			case 2:
 				return "", true
 			default:
-				return s.Value, true
+				if s.Short != "" {
+					return s.Short, true
+				}
+				return s.Long, true
 			}
 		}
-		if stage == 3 {
+		if stage == 2 {
 			return "", true
 		}
 		return s.Value, true
@@ -193,13 +197,14 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 		pickLabel := ""
 		if pick != "" {
 			pickLabel = "  pick: " + pick
-		} else if len(list) > 0 && tabCycle[list[selected].idx] == 3 {
+		} else if len(list) > 0 && tabCycle[list[selected].idx] == 2 {
 			pickLabel = "  pick: (removed)"
 		}
 		if valueMode {
 			modeLabel = "VALUE"
 		}
-		lines = append(lines, line{text: fmt.Sprintf("%s  [%s]  filter: %s%s", title, modeLabel, filter, pickLabel), bold: true})
+		countLabel := fmt.Sprintf("  %d/%d", len(list), len(res.Suggestions))
+		lines = append(lines, line{text: fmt.Sprintf("%s  [%s]%s  filter: %s%s", title, modeLabel, countLabel, filter, pickLabel), bold: true})
 		if valueMode {
 			lines = append(lines, line{text: "enter value: " + manualValue + "_", bold: true})
 		}
@@ -224,19 +229,19 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 			stage := tabCycle[it.idx]
 			if s.Kind == "option" {
 				switch stage {
-				case 1:
+				case 0:
 					if s.Short != "" {
 						display = s.Short + "  (short)"
 					} else {
 						display = s.Long + "  (long)"
 					}
-				case 2:
+				case 1:
 					if s.Long != "" {
 						display = s.Long + "  (long)"
 					} else {
 						display = s.Short + "  (short)"
 					}
-				case 3:
+				case 2:
 					display = "(removed)"
 				}
 			}
@@ -264,11 +269,14 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 			}
 			lines = append(lines, line{text: trunc(detail, width-2), dim: true})
 		}
-		footer := "[j/k/arrows] move  [Tab] short->long->remove  [Space/Enter] add  [/] filter  [Esc] back  [Alt-h] done"
+		footer := "[j/k/arrows] move  [Ctrl-N/P] page  [Tab] short->long->remove  [Space/Enter] add  [/] filter  [Esc] back  [Alt-h] done"
 		if valueMode {
 			footer = "[type] value  [Enter] add  [Backspace] edit  [Esc] cancel  [Alt-h] done"
 		} else if res.Context == "option_value" {
 			footer = "[i/type] enter custom value  [Space/Enter] add  [Esc] back  [Alt-h] done"
+		}
+		if len(list) > maxRows {
+			footer += fmt.Sprintf("  (showing %d-%d of %d)", offset+1, end, len(list))
 		}
 		lines = append(lines, line{text: footer})
 
@@ -389,6 +397,29 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 			return "", false, err
 		}
 		b := buf[:n]
+		if n == 1 && (b[0] == 14 || b[0] == 16) { // Ctrl-N / Ctrl-P: page scroll
+			list := filtered()
+			page := maxRows
+			if page < 1 {
+				page = 1
+			}
+			if b[0] == 14 {
+				selected += page
+				if selected > len(list)-1 {
+					selected = len(list) - 1
+				}
+			} else {
+				selected -= page
+				if selected < 0 {
+					selected = 0
+				}
+			}
+			if selected < 0 {
+				selected = 0
+			}
+			draw()
+			continue
+		}
 		if valueMode {
 			if b[0] == 27 {
 				if n == 1 {
@@ -499,27 +530,21 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 				s := it.s
 				if s.Kind == "option" && (s.Short != "" || s.Long != "") {
 					stage := tabCycle[it.idx]
-					for step := 0; step < 4; step++ {
-						stage = (stage + 1) % 4
-						if stage == 0 {
+					for step := 0; step < 3; step++ {
+						stage = (stage + 1) % 3
+						if stage == 0 || stage == 2 {
 							break
 						}
-						if stage == 1 && s.Short != "" {
-							break
-						}
-						if stage == 2 && s.Long != "" {
-							break
-						}
-						if stage == 3 {
+						if stage == 1 && s.Long != "" {
 							break
 						}
 					}
 					tabCycle[it.idx] = stage
 				} else {
-					if tabCycle[it.idx] == 3 {
+					if tabCycle[it.idx] == 2 {
 						tabCycle[it.idx] = 0
 					} else {
-						tabCycle[it.idx] = 3
+						tabCycle[it.idx] = 2
 					}
 				}
 			}
@@ -583,7 +608,7 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 					}
 				}
 			} else {
-				if ch == 14 || ch == 'j' {
+				if ch == 'j' {
 					list := filtered()
 					if selected < len(list)-1 {
 						selected++
@@ -591,7 +616,7 @@ func Pick(store *metadata.Store, line string, cursor int) (string, bool, error) 
 					draw()
 					continue
 				}
-				if ch == 16 || ch == 'k' {
+				if ch == 'k' {
 					if selected > 0 {
 						selected--
 					}

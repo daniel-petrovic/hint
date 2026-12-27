@@ -56,7 +56,8 @@ Example: type `curl -` and press Alt-h to see curl's options with descriptions. 
 
 | Key | Action |
 | --- | --- |
-| `j` / `k`, arrows, `Ctrl-N` / `Ctrl-P` | Move selection |
+| `j` / `k`, arrows | Move selection one line |
+| `Ctrl-N` / `Ctrl-P` | Page down / page up in the options window |
 | `g` / `G` | First / last suggestion |
 | `Tab` | Cycle highlighted option: short → long → removed |
 | `Space` / `Enter` | Add highlighted suggestion (window stays open) |
